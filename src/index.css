@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #070709;
+  --amber-glow: #F59E0B;
+  --amber-ember: #D97706;
+  --gold-metallic: linear-gradient(135deg, #FDE68A 0%, #D97706 50%, #92400E 100%);
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
+  --glass-panel: rgba(10, 10, 14, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.font-display {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  letter-spacing: 0.18em;
+}
+
+.font-poetic {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-ui {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.gold-gradient-text {
+  background: var(--gold-metallic);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-metallic-bg {
+  background: var(--gold-metallic);
+}
+
+.cinematic-text-shadow {
+  text-shadow:
+    0 2px 12px rgba(7, 7, 9, 0.95),
+    0 6px 28px rgba(7, 7, 9, 0.88),
+    0 0 42px rgba(7, 7, 9, 0.72);
+}
+
+@keyframes pulseHairline {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleY(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.1);
+  }
+}
+
+.animate-pulse-hairline {
+  transform-origin: top center;
+  animation: pulseHairline 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-hairline {
+    animation: none;
+    opacity: 0.85;
+  }
+}
